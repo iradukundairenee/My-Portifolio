@@ -17,7 +17,7 @@
 - 3D-animation
 - Leaflet.js
 - Google Fonts
-- Vercel
+- render
 
 ## Getting Started
 
