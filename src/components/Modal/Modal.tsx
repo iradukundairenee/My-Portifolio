@@ -1,6 +1,20 @@
 import Button from './../UI/Button';
 
-const Modal = ({ project, closeModal }) => (
+export interface Project {
+  img: string[];
+  title: string;
+  live: string;
+  github: string;
+  tech: string[];
+  description: string;
+}
+
+interface ModalProps {
+  project: Project;
+  closeModal: () => void;
+}
+
+const Modal = ({ project, closeModal }: ModalProps) => (
   <div className="modal">
     <div className="modal__header">
       <img src={project.img[0]} alt="project-img" />

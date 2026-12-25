@@ -1,6 +1,12 @@
 import { Link } from 'react-router-dom';
+import type { Dispatch, SetStateAction } from 'react';
 
-const Menu = ({ isMenuOpen, setIsMenuOpen }) => {
+interface MenuProps {
+  isMenuOpen: boolean;
+  setIsMenuOpen: Dispatch<SetStateAction<boolean>>;
+}
+
+const Menu = ({ isMenuOpen, setIsMenuOpen }: MenuProps) => {
   const toggleMenu = () => setIsMenuOpen(!isMenuOpen);
   const logoStyle = {
     color: 'white',

@@ -1,7 +1,12 @@
 import { useState } from 'react';
 import ProjectPopup from './ProjectPopup';
+import type { Project } from '../Modal/Modal';
 
-const ProjectCard = ({ project }) => {
+interface ProjectCardProps {
+  project: Project;
+}
+
+const ProjectCard = ({ project }: ProjectCardProps) => {
   const [showPopup, setShowPopup] = useState(false);
 
   const closeModal = () => {
@@ -11,18 +16,14 @@ const ProjectCard = ({ project }) => {
   return (
     <li>
       <div className="magic-wall_item lazyload">
-        <img src={project.img[1]} alt="project-img" />
+        <img src={project.img[1]} alt={`${project.title} preview`} />
         <div className="hover-conteent"></div>
-        <a
-          href="#"
+        <button
+          type="button"
           className="colorbox"
-          target="_blank"
-          rel="noreferrer"
-          onClick={(e) => {
-            e.preventDefault();
-            setShowPopup(true);
-          }}
-        ></a>
+          aria-label={`Open ${project.title} details`}
+          onClick={() => setShowPopup(true)}
+        />
       </div>
       {showPopup && <ProjectPopup project={project} closeModal={closeModal} />}
     </li>

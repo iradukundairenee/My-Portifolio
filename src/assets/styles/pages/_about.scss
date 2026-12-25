@@ -77,8 +77,21 @@
     animation: moveInRight 1s;
     margin-top: -10rem;
 
-    #tag {
-      background-color: transparent;
+    .skills-cloud {
+      min-height: 30rem;
+      display: flex;
+      align-content: center;
+      align-items: center;
+      justify-content: center;
+      flex-wrap: wrap;
+      gap: 1.2rem;
+      padding: 2rem;
+    }
+
+    .skills-cloud__item {
+      color: $secondary-clr;
+      font-size: 1.8rem;
+      animation: skill-float 3s ease-in-out infinite alternate;
     }
   }
 
@@ -134,4 +147,9 @@
       margin-top: 0;
     }
   }
+}
+
+@keyframes skill-float {
+  from { transform: translateY(-0.5rem); }
+  to { transform: translateY(0.5rem); }
 }

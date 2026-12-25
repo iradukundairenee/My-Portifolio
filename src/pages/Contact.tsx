@@ -5,7 +5,7 @@ import SuccessSubmit from './SuccessSubmit';
 
 const Contact = () => {
   useEffect(() => {
-    const coords = [-1.980760, 30.104810];
+    const coords: [number, number] = [-1.980760, 30.104810];
     const map = L.map('map').setView(coords, 13);
     L.tileLayer('https://{s}.tile.openstreetmap.org/{z}/{x}/{y}.png').addTo(
       map

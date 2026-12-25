@@ -1,9 +1,6 @@
-import SkillsAnimation from './../utils/skills-animation';
+import SkillsAnimation from '../utils/skills-animation';
 
-const About = () => {
-  SkillsAnimation();
-
-  return (
+const About = () => (
     <section className="about">
       <div className="about__info">
         <h2>Me, Myself & I</h2>
@@ -12,10 +9,9 @@ const About = () => {
         </p>
       </div>
       <div className="about__skills">
-        <div id="tag"></div>
+        <SkillsAnimation />
       </div>
     </section>
   );
-};
 
 export default About;

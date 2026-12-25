@@ -1,7 +1,14 @@
 import { Link } from 'react-router-dom';
 
-const Button = ({ text, link, state, cn }) => {
-  if (link === '/conatct') {
+interface ButtonProps {
+  text: string;
+  link: string;
+  state?: { submitting: boolean };
+  cn?: string;
+}
+
+const Button = ({ text, link, state, cn = '' }: ButtonProps) => {
+  if (link === '/contact') {
     return (
       <Link to="/contact" className="btn">
         <div>
@@ -16,7 +23,7 @@ const Button = ({ text, link, state, cn }) => {
       <button
         className="btn btn--submit"
         type="submit"
-        disabled={state.submitting}
+        disabled={state?.submitting ?? false}
       >
         <div>
           <span className="bg"></span>
